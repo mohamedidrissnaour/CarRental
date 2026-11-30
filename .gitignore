@@ -1,0 +1,23 @@
+# Build Maven et IDE
+target/
+.idea/
+*.iml
+.classpath
+.project
+.settings/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Fichiers de travail locaux, journaux, données et secrets
+.local/
+*.log
+*.mv.db
+*.trace.db
+.env
+.env.*
+!.env.example
+*.jks
+*.p12
+*.pem
+*.key

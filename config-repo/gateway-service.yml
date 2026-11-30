@@ -1,0 +1,21 @@
+spring:
+  cloud:
+    gateway:
+      server:
+        webflux:
+          discovery:
+            locator:
+              enabled: false
+          routes:
+          - id: fleet-api
+            uri: lb://fleet-service
+            predicates:
+              - Path=/api/v1/fleet,/api/v1/fleet/**
+          - id: booking-api
+            uri: lb://booking-service
+            predicates:
+              - Path=/api/v1/booking,/api/v1/booking/**
+          - id: payment-api
+            uri: lb://payment-service
+            predicates:
+              - Path=/api/v1/payment,/api/v1/payment/**

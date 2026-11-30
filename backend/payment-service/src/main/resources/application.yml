@@ -1,0 +1,25 @@
+server:
+  port: 8083
+  address: "${SERVER_ADDRESS:127.0.0.1}"
+
+spring:
+  application:
+    name: payment-service
+  profiles:
+    default: local
+  datasource:
+    username: sa
+    password: ""
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: update
+  h2:
+    console:
+      enabled: false
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info

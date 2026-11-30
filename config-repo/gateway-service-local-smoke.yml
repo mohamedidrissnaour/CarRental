@@ -1,0 +1,44 @@
+# Spring remplace les listes de routes entre profils : conserver les routes API ici.
+# Seulement pour la vérification locale ; le profil intégré seul n'expose pas ces sondes.
+spring:
+  cloud:
+    gateway:
+      server:
+        webflux:
+          discovery:
+            locator:
+              enabled: false
+          routes:
+          - id: fleet-api
+            uri: lb://fleet-service
+            predicates:
+              - Path=/api/v1/fleet,/api/v1/fleet/**
+          - id: booking-api
+            uri: lb://booking-service
+            predicates:
+              - Path=/api/v1/booking,/api/v1/booking/**
+          - id: payment-api
+            uri: lb://payment-service
+            predicates:
+              - Path=/api/v1/payment,/api/v1/payment/**
+          - id: local-fleet-health
+            uri: lb://fleet-service
+            predicates:
+              - Path=/__local/health/fleet
+              - Method=GET
+            filters:
+              - SetPath=/actuator/health
+          - id: local-booking-health
+            uri: lb://booking-service
+            predicates:
+              - Path=/__local/health/booking
+              - Method=GET
+            filters:
+              - SetPath=/actuator/health
+          - id: local-payment-health
+            uri: lb://payment-service
+            predicates:
+              - Path=/__local/health/payment
+              - Method=GET
+            filters:
+              - SetPath=/actuator/health

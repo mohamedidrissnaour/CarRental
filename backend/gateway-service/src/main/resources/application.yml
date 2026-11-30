@@ -1,0 +1,15 @@
+server:
+  port: 8080
+  address: "${SERVER_ADDRESS:127.0.0.1}"
+
+spring:
+  application:
+    name: gateway-service
+  profiles:
+    default: integrated
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info

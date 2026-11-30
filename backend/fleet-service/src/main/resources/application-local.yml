@@ -1,0 +1,17 @@
+spring:
+  cloud:
+    config:
+      enabled: false
+    discovery:
+      enabled: false
+  datasource:
+    url: "jdbc:h2:mem:fleet-db"
+  h2:
+    console:
+      enabled: true
+      settings:
+        web-allow-others: false
+
+eureka:
+  client:
+    enabled: false
