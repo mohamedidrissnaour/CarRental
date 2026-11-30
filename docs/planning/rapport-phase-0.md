@@ -2,7 +2,7 @@
 
 ## Livrables
 
-Un parent Maven et six modules exécutables sous `backend/` ; six points d'entrée Spring Boot ; configurations locales et `config-repo/` ; trois bases H2 et profils `local` / `integrated` ; diagramme Draw.io éditable ; règles de gestion, contrats provisoires, guides A/B, procédure GitHub et script de vérification technique. Aucune classe métier, donnée de démonstration, migration ou table métier.
+Un parent Maven et six modules exécutables à la racine ; six points d'entrée Spring Boot ; configurations locales et `config-repo/` ; trois bases H2 et profils `local` / `integrated` ; diagramme Draw.io éditable ; règles de gestion, contrats provisoires, guides A/B, procédure GitHub et script de vérification technique. Aucune classe métier, donnée de démonstration, migration ou table métier.
 
 ## Versions et dépendances
 
@@ -20,7 +20,7 @@ Les dépendances gérées par Boot/Cloud ne sont pas repinnées par service. Voi
 
 ## Résultats
 
-- Compilation : `mvn -B -ntp clean verify` → **BUILD SUCCESS**, les six JAR exécutables ont été créés. Chaque POM de service a aussi passé mvn -f backend/<service>/pom.xml verify séparément. Aucune suite métier n'a été exécutée.
+- Compilation : `mvn -B -ntp clean verify` → **BUILD SUCCESS**, les six JAR exécutables ont été créés. Chaque POM de service a aussi passé `mvn -f <service>/pom.xml verify` séparément. Aucune suite métier n'a été exécutée.
 - Démarrage autonome : Fleet (8081), Booking (8082), Payment (8083) → tous ont répondu `UP`, consoles H2 disponibles et trois URL JDBC distinctes.
 - Démarrage intégré : Discovery (8761), Config (8888), Fleet, Booking, Payment et Gateway (8080) → tous ont répondu `UP`. Config a servi les trois URL H2. Eureka a enregistré Fleet, Booking, Payment et Gateway en `UP`.
 - Gateway : le profil normal répond `404` à la route technique ; avec `local-smoke`, les trois sondes ont atteint leurs services via `lb://` et répondu `UP`. Aucun contrôleur métier n'a été utilisé.

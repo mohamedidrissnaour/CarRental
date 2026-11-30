@@ -13,7 +13,7 @@ java -version
 mvn -version
 git fetch origin
 git switch -c feature/fleet-service origin/develop
-mvn -pl backend/fleet-service spring-boot:run
+mvn -pl fleet-service spring-boot:run
 ```
 
 Si la branche est déjà publiée, utiliser `git switch --track origin/feature/fleet-service` à la place de `git switch -c ...`. Seuls Fleet et sa base H2 démarrent. Pas besoin d'Eureka, de Config Server ou de Gateway.
@@ -40,9 +40,9 @@ Sous `dev.carrental.fleet`, créer à la main les packages au moment où ils ser
 Prévoir des tests pour la recherche filtrée, la cohérence du rattachement agence/catégorie, les horaires valides, la sélection du tarif à une borne et les erreurs REST prévues par le contrat. Sans dépendre d'un autre service, vérifier :
 
 ```powershell
-mvn -pl backend/fleet-service clean verify
+mvn -pl fleet-service clean verify
 git status --short
-git add backend/fleet-service
+git add fleet-service
 git commit -m "feat(fleet): add first catalogue functionality"
 git push -u origin feature/fleet-service
 ```

@@ -9,7 +9,7 @@ $business = @('fleet','booking','payment')
 $required = if ($Mode -eq 'Autonomous') { $business } else { $names }
 $java = (Get-Command java -CommandType Application).Source
 foreach ($name in $required) {
-    $dir = Join-Path $root "backend/$name-service/target"
+    $dir = Join-Path $root "$name-service/target"
     $jar = @(Get-ChildItem -LiteralPath $dir -Filter "$name-service-*.jar" -File -ErrorAction SilentlyContinue |
         Where-Object Name -NotMatch '-(sources|javadoc|tests)\.jar$')
     if ($jar.Count -ne 1) { throw "JAR de $name-service absent ou ambigu. Lancez mvn clean verify." }

@@ -28,4 +28,4 @@ git switch -c feature/booking-service develop
 
 ## Message prêt à envoyer
 
-> Salut ! Je t'ai invité sur [CarRental](https://github.com/mohamedidrissnaour/CarRental/tree/master). Accepte l'invitation GitHub, clone le dépôt et lis `GUIDE_DEVELOPPEUR_B.md`. Ton seul service est Fleet, branche `feature/fleet-service` à partir de `origin/develop`. Avec Java 21 et Maven, lance `mvn -pl backend/fleet-service spring-boot:run` à la racine : Fleet et sa base H2 démarrent seuls. On valide d'abord les réponses catalogue, horaires et tarifs dans `docs/api-contracts/README.md`, puis tu codes Fleet à la main. Ta PR visera `develop`.
+> Salut ! Je t'ai invité sur [CarRental](https://github.com/mohamedidrissnaour/CarRental/tree/develop). Accepte l'invitation GitHub, clone le dépôt et lis `GUIDE_DEVELOPPEUR_B.md`. Ton seul service est Fleet, branche `feature/fleet-service` à partir de `origin/develop`. Avec Java 21 et Maven, lance `mvn -pl fleet-service spring-boot:run` à la racine : Fleet et sa base H2 démarrent seuls. On valide d'abord les réponses catalogue, horaires et tarifs dans `docs/api-contracts/README.md`, puis tu codes Fleet à la main. Ta PR visera `develop`.

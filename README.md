@@ -2,6 +2,30 @@
 
 Projet d'apprentissage Java/Spring à deux : réserver un véhicule précis, puis apprendre à intégrer et expliquer les services distribués. **Ce dépôt est le socle technique, pas encore une application métier.** Les API de réservation, catalogue et paiement seront codées manuellement par le binôme.
 
+## Organisation du dépôt
+
+Les six modules sont directement à la racine, comme dans le dépôt pédagogique de Mohamed Youssfi. Les fichiers locaux et centralisés utilisent tous `.properties`.
+
+```text
+CarRental/
+├── booking-service/
+├── config-repo/
+│   ├── application.properties
+│   ├── booking-service.properties
+│   ├── fleet-service.properties
+│   ├── gateway-service.properties
+│   ├── gateway-service-local-smoke.properties
+│   └── payment-service.properties
+├── config-service/
+├── discovery-service/
+├── fleet-service/
+├── gateway-service/
+├── payment-service/
+└── pom.xml
+```
+
+Dans chaque module, `src/main/resources/application.properties` contient notamment le nom et le port. Dans `config-repo/`, `application.properties` s'applique à tous les clients qui importent la configuration intégrée, tandis que `<nom-du-service>.properties` contient leurs réglages propres. Ajouter un fichier `<nom-du-service>-<profil>.properties` seulement si un profil doit modifier une valeur.
+
 | Application | Port local | Responsable | Rôle |
 |---|---:|---|---|
 | Gateway | 8080 | A | Point d'entrée HTTP, routage WebFlux |
@@ -31,31 +55,43 @@ Le POM racine agrège les six POMs et importe le BOM Spring Cloud. Le couple **S
 Exemple Fleet, dans un terminal à la racine :
 
 ```powershell
-mvn -pl backend/fleet-service spring-boot:run
+mvn -pl fleet-service spring-boot:run
 ```
 
-Remplacer `fleet-service` par `booking-service` ou `payment-service` pour les autres applications. Le profil par défaut `local` désactive Config Client et Eureka ; aucun autre service n'est nécessaire. Pour compiler seulement Fleet : `mvn -pl backend/fleet-service clean verify`. Ces commandes fonctionnent aussi avec `mvn -f backend/fleet-service/pom.xml ...`.
+Remplacer `fleet-service` par `booking-service` ou `payment-service` pour les autres applications. Le profil par défaut `local` désactive Config Client et Eureka ; aucun autre service n'est nécessaire. Pour compiler seulement Fleet : `mvn -pl fleet-service clean verify`. Ces commandes fonctionnent aussi avec `mvn -f fleet-service/pom.xml ...`.
 
 - [Santé Fleet](http://127.0.0.1:8081/actuator/health), [Swagger UI](http://127.0.0.1:8081/swagger-ui/index.html), [JSON OpenAPI](http://127.0.0.1:8081/v3/api-docs).
 - [Console H2 Fleet](http://127.0.0.1:8081/h2-console/) : URL JDBC `jdbc:h2:mem:fleet-db`, utilisateur `sa`, mot de passe vide. Adapter le port et le nom de la base pour Booking et Payment. La console reste désactivée en mode intégré et ne passe pas par la Gateway.
-- H2 en mémoire disparaît à l'arrêt. Pour apprendre le mode fichier, dans **un seul** service local, lancer par exemple `mvn -pl backend/fleet-service spring-boot:run "-Dspring-boot.run.arguments=--spring.datasource.url=jdbc:h2:file:./.local/fleet-db"`. Le chemin est relatif au répertoire de travail de Java (le module avec `spring-boot:run`). Ne pas réutiliser le même fichier pour plusieurs services ; Git l'ignore. Utiliser l'URL fichier dans la console H2. Hibernate peut créer les tables après ajout manuel des entités ; ce n'est pas un substitut à Flyway ou à une recette PostgreSQL.
+- H2 en mémoire disparaît à l'arrêt. Pour apprendre le mode fichier, dans **un seul** service local, lancer par exemple `mvn -pl fleet-service spring-boot:run "-Dspring-boot.run.arguments=--spring.datasource.url=jdbc:h2:file:./.local/fleet-db"`. Le chemin est relatif au répertoire de travail de Java (le module avec `spring-boot:run`). Ne pas réutiliser le même fichier pour plusieurs services ; Git l'ignore. Utiliser l'URL fichier dans la console H2. Hibernate peut créer les tables après ajout manuel des entités ; ce n'est pas un substitut à Flyway ou à une recette PostgreSQL.
 
 ## Démarrage intégré
 
 Ouvrir un terminal par ligne, à la racine, et attendre que les deux premiers services répondent sur `/actuator/health` avant de lancer les clients.
 
 ```powershell
-mvn -pl backend/discovery-service spring-boot:run
-mvn -pl backend/config-service spring-boot:run
-mvn -pl backend/fleet-service spring-boot:run "-Dspring-boot.run.profiles=integrated"
-mvn -pl backend/booking-service spring-boot:run "-Dspring-boot.run.profiles=integrated"
-mvn -pl backend/payment-service spring-boot:run "-Dspring-boot.run.profiles=integrated"
-mvn -pl backend/gateway-service spring-boot:run
+mvn -pl discovery-service spring-boot:run
+mvn -pl config-service spring-boot:run
+mvn -pl fleet-service spring-boot:run "-Dspring-boot.run.profiles=integrated"
+mvn -pl booking-service spring-boot:run "-Dspring-boot.run.profiles=integrated"
+mvn -pl payment-service spring-boot:run "-Dspring-boot.run.profiles=integrated"
+mvn -pl gateway-service spring-boot:run
 ```
 
-Le profil par défaut de Config Server est `native`. Le mode intégré importe une configuration obligatoire à l'aide de `spring.config.import`, avec une URL configurable par `CONFIG_SERVER_URL`. Le serveur de configuration ne dépend pas d'Eureka. Config cherche `config-repo/` depuis la racine ou le module. Pour un JAR lancé hors du dépôt, fournir une URI de dossier absolue (par exemple `file:///C:/projets/car-rental-platform/config-repo/`) dans `CONFIG_REPO_LOCATION`. Dans le monde réel, n'y stocker aucun secret. Les clients utilisent `EUREKA_URL` si fournie.
+Le profil par défaut de Config Server est `native`. Le mode intégré importe une configuration obligatoire à l'aide de `spring.config.import`, avec une URL configurable par `CONFIG_SERVER_URL`. Le serveur de configuration ne dépend pas d'Eureka. Config cherche `config-repo/` depuis la racine ou le module. Pour un JAR lancé hors du dépôt, fournir une URI de dossier absolue (par exemple `file:///C:/projets/car-rental-platform/config-repo/`) dans `CONFIG_REPO_LOCATION`. Dans le monde réel, n'y stocker aucun secret. Les clients utilisent `EUREKA_URL` si fournie. Dans `config-repo/application.properties`, la découverte, l'enregistrement et la lecture du registre sont explicitement activés pour les clients intégrés. Le serveur Discovery lui-même utilise `@EnableEurekaServer` et ne s'enregistre pas dans son propre registre.
 
 Les routes Gateway visent `lb://fleet-service`, `lb://booking-service`, `lb://payment-service` sur `/api/v1/fleet/**`, `/api/v1/booking/**`, `/api/v1/payment/**`. Elles conservent le chemin complet. Il n'y a pas encore de contrôleurs métier : une route ne prouve pas qu'une API existe. `http://127.0.0.1:8761/` affiche le tableau de bord Eureka ; l'enregistrement peut prendre quelques secondes. Eureka enregistre des instances et reçoit des heartbeats ; Gateway demande une instance au load balancer et lui relaie la requête.
+
+## Config Server : mode Git optionnel
+
+Par défaut, `native` lit les fichiers du dossier de travail, y compris avant un commit. Le mode `git` de Config Server lit les fichiers commités dans le dépôt choisi, comme dans l'exemple du professeur, sans dépendre de son dépôt de démonstration.
+
+```powershell
+$env:CONFIG_REPO_GIT_URI = 'https://github.com/COMPTE/DEPOT-DE-CONFIG.git'
+$env:CONFIG_REPO_GIT_LABEL = 'master'
+mvn -pl config-service spring-boot:run "-Dspring-boot.run.profiles=git"
+```
+
+Remplacer l'URL par votre dépôt de configuration. Le chemin de recherche par défaut est `config-repo/` ; si les fichiers sont à la racine du dépôt Git choisi, définir `$env:CONFIG_REPO_GIT_SEARCH_PATH = '.'`. Le profil `git` remplace `native` pour le serveur Config seulement. Les clients continuent à utiliser `integrated`. Vérifier `/booking-service/integrated` sur le port 8888 et le champ `version`, qui identifie le commit Git servi.
 
 ## Vérification reproductible sous Windows
 
@@ -74,5 +110,5 @@ Le script démarre les trois services autonomes, puis les six intégrés. Il vé
 - [Contrats API provisoires](docs/api-contracts/README.md), [règles de gestion](docs/business-rules/README.md), [décisions et limites](docs/architecture/phase-0-design.md).
 - [Guide A](GUIDE_DEVELOPPEUR_A.md), [guide B](GUIDE_DEVELOPPEUR_B.md), [répartition](REPARTITION_BINOME.md), [progression](PROGRESS.md).
 - [Rapport de vérification](docs/planning/rapport-phase-0.md).
-- [Procédure GitHub et message au binôme](docs/planning/publication-github.md). Le projet du binôme est sur [GitHub](https://github.com/mohamedidrissnaour/CarRental/tree/master).
+- [Procédure GitHub et message au binôme](docs/planning/publication-github.md). Voir la [branche develop sur GitHub](https://github.com/mohamedidrissnaour/CarRental/tree/develop).
 - [Dépôt pédagogique du professeur](https://github.com/mohamedYoussfi/micro-services-app/tree/main) : référence de lecture, pas le dépôt distant de ce projet.

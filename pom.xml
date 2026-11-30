@@ -16,12 +16,12 @@
   <name>Car Rental Platform</name>
 
   <modules>
-    <module>backend/discovery-service</module>
-    <module>backend/config-service</module>
-    <module>backend/gateway-service</module>
-    <module>backend/fleet-service</module>
-    <module>backend/booking-service</module>
-    <module>backend/payment-service</module>
+    <module>discovery-service</module>
+    <module>config-service</module>
+    <module>gateway-service</module>
+    <module>fleet-service</module>
+    <module>booking-service</module>
+    <module>payment-service</module>
   </modules>
 
   <properties>

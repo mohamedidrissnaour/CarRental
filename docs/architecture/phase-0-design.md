@@ -10,7 +10,7 @@ Objectif : démarrer six applications Java 21 indépendantes dans un monorepo Ma
 
 ## Infrastructure
 
-Fleet, Booking et Payment démarrent seuls par défaut avec H2 en mémoire ; en profil intégré, ils chargent leur configuration depuis Config Server et s'inscrivent dans Eureka. Config Server lit un répertoire natif, sans dépendre d'Eureka. Gateway WebFlux résout des routes explicites par Eureka. Les actions techniques d'administration restent locales ; aucune intégration Keycloak, aucun broker ni secret réel.
+Fleet, Booking et Payment démarrent seuls par défaut avec H2 en mémoire ; en profil intégré, ils chargent leur configuration depuis Config Server et s'inscrivent dans Eureka. Config Server lit par défaut un répertoire natif, sans dépendre d'Eureka. Son profil facultatif `git` lit un dépôt versionné choisi par l'équipe. Les modules résident à la racine et les ressources utilisent `.properties`, sur le modèle du dépôt pédagogique. Dans `config-repo/application.properties`, Discovery et les opérations client Eureka sont explicitement activées pour le mode intégré. Gateway WebFlux résout des routes explicites par Eureka. Les actions techniques d'administration restent locales ; aucune intégration Keycloak, aucun broker ni secret réel.
 
 ## Frontières et risques
 

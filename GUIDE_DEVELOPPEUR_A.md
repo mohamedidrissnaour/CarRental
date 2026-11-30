@@ -9,7 +9,7 @@ Après publication du socle et création de `develop` (voir [GitHub](docs/planni
 ```powershell
 git fetch origin
 git switch -c feature/booking-service origin/develop
-mvn -pl backend/booking-service spring-boot:run
+mvn -pl booking-service spring-boot:run
 ```
 
 Attends `UP` sur [Actuator](http://127.0.0.1:8082/actuator/health). L'interface [Swagger](http://127.0.0.1:8082/swagger-ui/index.html) peut être visitée, mais aucun endpoint métier n'est attendu. Console H2 : [port 8082](http://127.0.0.1:8082/h2-console/), `jdbc:h2:mem:booking-db`, `sa`, mot de passe vide. Même principe pour Payment (port 8083, `jdbc:h2:mem:payment-db`). Si la branche existe déjà à distance, utilise `git switch --track origin/feature/booking-service` au lieu de la recréer.

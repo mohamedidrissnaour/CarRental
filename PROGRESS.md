@@ -14,6 +14,10 @@
 | Fleet, Booking et Payment | compilés ; démarrage autonome et trois bases H2 vérifiés | à écrire à la main |
 | Discovery, Config et Gateway | configurations distribuées, enregistrement Eureka et routage Gateway vérifiés | sans objet |
 
+## Ajustement de la structure
+
+Le [plan d'alignement](docs/planning/alignement-youssfi.md) reprend l'organisation du dépôt de Mohamed Youssfi : services à la racine, configuration en `.properties`, Eureka explicite en mode intégré et profil Git facultatif pour Config Server.
+
 ## Notions et décisions
 
 - À étudier : se repérer dans un POM et un BOM, rôle du profil local, JPA/Hibernate, Spring Cloud Config, Eureka et load balancing, puis OpenFeign, timeouts et idempotence.
